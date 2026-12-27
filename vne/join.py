@@ -162,7 +162,7 @@ def run_join(
             "  Adapter was 'unmanaged' — VSE/VLE will work in observation mode "
             "for this network."
         )
-    typer.echo(f"  Hand off to VSE with:  vse deploy --manifest {out_path}")
+    typer.echo(f"  Manifest: {out_path}")
 
     return out_path
 

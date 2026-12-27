@@ -13,9 +13,9 @@ from __future__ import annotations
 
 import pytest
 
-from shared import renderer_registry
-from shared.renderer_registry import available, is_registered, lookup, register
-from shared.renderers._stub import make_stub
+from vne import renderer_registry
+from vne.renderer_registry import available, is_registered, lookup, register
+from vne.renderers._stub import make_stub
 
 # Backends that actually do something.
 IMPLEMENTED = {"velocitee-native", "opentofu", "ansible", "opentofu+ansible"}

@@ -18,7 +18,7 @@ import pytest
 import typer
 from typer.testing import CliRunner
 
-from shared.schema import VLAN
+from vne.intent import VLAN
 from vne import deploy as vne_deploy
 
 

@@ -6,7 +6,8 @@
 # Which provisioning backend to use. Default is 'builtin' — VME runs its own
 # dnsmasq + iPXE + nginx seed stack on this machine. Set to 'maas' to hand
 # provisioning off to an existing Canonical MAAS deployment instead (you'll
-# also need MAAS_URL + MAAS_API_KEY in the environment).
+# also need MAAS_URL + MAAS_API_KEY in the environment), or 'gateway' to install
+# from a Velocitee Gateway on the site's router (see the gateway: block below).
 backend: builtin
 
 # Optional MAAS settings — only consulted when backend: maas.
@@ -16,6 +17,19 @@ backend: builtin
 #   # system_id: "abc123"                # pin a specific MAAS machine; otherwise
 #                                         # we look up by target.hostname or target.mac
 #   # distro_series: "noble"             # override the series mapped from target.os
+
+# Optional Velocitee Gateway settings — only consulted when backend: gateway.
+# The gateway runs on the site's OpenWrt router; VME claims the machine through it
+# and waits for the install to finish. Set backend: gateway to use it.
+# gateway:
+#   url: "http://192.168.8.1:8088"        # or set via VECTOR_GATEWAY_URL env var
+#   # The operator token is kept out of this file: set VECTOR_OPERATOR_TOKEN, or
+#   # point token_file at a file that holds it.
+#   # token_file: "~/.velocitee/gateway.token"
+#   # mode: disk-install                  # or liveboot; default is the target's own
+#   # services: [prism]                   # recorded for later engines, not deployed by the router
+#   # reset_first: false                  # reset a finished or failed gateway run first
+#   # timeout_minutes: 60
 
 # ── Seed machine ────────────────────────────────────────────────────────────
 # (only used when backend: builtin)

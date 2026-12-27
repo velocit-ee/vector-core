@@ -1,5 +1,5 @@
 ---
-# Top-level playbook driven by the Ansible renderer (shared/renderers/ansible.py).
+# Top-level playbook driven by the Ansible renderer (vne/renderers/ansible.py).
 # Inventory is generated at runtime from infra_manifest.json — do not edit
 # inventory/hosts.yml by hand; the renderer overwrites it.
 #

@@ -1,4 +1,4 @@
-# VNE — Vector Network Engine
+# VNE — Velocitee Network Engine
 
 [![CI](https://github.com/velocit-ee/core/actions/workflows/ci.yml/badge.svg)](https://github.com/velocit-ee/core/actions/workflows/ci.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](../LICENSE)
@@ -106,8 +106,8 @@ a human-readable error before VNE talks to any API.
 | `pulumi`           | Stub          | Reserved name; not implemented. |
 | `salt`, `chef`, `puppet`, `cloudformation`, `bicep`, `nix`, `cloud-init`, `helm`, `packer` | Stubs | Reserved names. |
 
-Adding a new backend = subclass `shared.renderer.Renderer`, register it in
-`shared/renderer_registry.py`. No core changes.
+Adding a new backend = subclass `vne.renderer.Renderer`, register it in
+`vne/renderer_registry.py`. No core changes.
 
 ---
 
@@ -251,7 +251,7 @@ vne/
     verify.py                     # The verification gate
 ```
 
-Renderers themselves live in `shared/renderers/`, and the discovery toolkit
+Renderers themselves live in `vne/renderers/`, and the discovery toolkit
 plus router adapters live in `shared/discovery/` — both ship with the
 velocitee-shared package, VNE imports them.
 
@@ -274,7 +274,7 @@ What "alpha" means here, concretely:
   These are the modules that do the actual work, and they currently have no
   automated coverage. They have been exercised by hand against real hardware,
   which is not the same thing.
-- **Interfaces may change.** This is `0.1.0`. Config keys, manifest fields and
+- **Interfaces may change.** Core is pre-1.0. Config keys, manifest fields and
   CLI flags can move in a minor release. See the
   [release policy](https://docs.velocit.ee/contributing/releasing/).
 

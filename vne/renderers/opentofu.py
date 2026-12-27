@@ -25,7 +25,7 @@ from typing import Any
 
 from ..renderer import ConfigKey, Renderer
 from ..renderer_registry import register
-from ..schema import ProvisioningResult
+from ..intent import ProvisioningResult
 
 log = logging.getLogger("velocitee.renderer.opentofu")
 

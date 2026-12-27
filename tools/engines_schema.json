@@ -50,7 +50,7 @@
         "name": {
           "type": "string",
           "minLength": 1,
-          "description": "Human name, e.g. 'Vector Metal Engine'."
+          "description": "Human name, e.g. 'Velocitee Metal Engine'."
         },
         "phase": {
           "type": "integer",

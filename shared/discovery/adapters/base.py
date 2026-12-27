@@ -9,7 +9,7 @@ Each adapter answers the same two questions:
                     we have credentials), normalize into a JoinManifestFragment,
                     write per-adapter state to disk for resume.
 
-The pattern mirrors `shared.renderer.Renderer` so future contributors find
+The pattern mirrors `vne.renderer.Renderer` so future contributors find
 it familiar.
 """
 

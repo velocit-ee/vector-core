@@ -21,12 +21,12 @@ import pytest
 import requests
 
 from shared._retry import TransientAPIError
-from shared.renderers._opnsense_client import (
+from vne.renderers._opnsense_client import (
     OPNsenseAPIError,
     OPNsenseClient,
     OPNsenseTransientError,
 )
-from shared.renderers._proxmox_client import (
+from vne.renderers._proxmox_client import (
     ProxmoxAPIError,
     ProxmoxClient,
     ProxmoxTransientError,
@@ -319,7 +319,7 @@ def test_upsert_vlan_rejects_a_create_response_without_a_uuid(monkeypatch):
 
 
 def test_wait_until_ready_returns_as_soon_as_ping_succeeds(monkeypatch):
-    monkeypatch.setattr("shared.renderers._opnsense_client.time.sleep", lambda _s: None)
+    monkeypatch.setattr("vne.renderers._opnsense_client.time.sleep", lambda _s: None)
     client, _ = opnsense(monkeypatch, [FakeResponse(503), FakeResponse(503), FakeResponse(200, {})])
     client.wait_until_ready(timeout=60, interval=0)
 
@@ -329,10 +329,10 @@ def test_wait_until_ready_raises_once_the_deadline_passes(monkeypatch):
     # patching monotonic here also drives tenacity's own clock. Use a
     # monotonically advancing fake rather than a fixed list, or tenacity
     # exhausts it mid-backoff.
-    monkeypatch.setattr("shared.renderers._opnsense_client.time.sleep", lambda _s: None)
+    monkeypatch.setattr("vne.renderers._opnsense_client.time.sleep", lambda _s: None)
     clock = itertools.count(start=0.0, step=5.0)
     monkeypatch.setattr(
-        "shared.renderers._opnsense_client.time.monotonic", lambda: next(clock)
+        "vne.renderers._opnsense_client.time.monotonic", lambda: next(clock)
     )
     client = OPNsenseClient("10.0.0.1", "k", "s")
     client._session = RecordingSession([FakeResponse(503)] * 200)

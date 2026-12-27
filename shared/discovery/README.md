@@ -104,4 +104,4 @@ operation writes for VSE/VLE.
 | Others       | Stubs         | `adapters/_stubs.py` (slugs reserved) |
 
 Add a new adapter: subclass `RouterAdapter`, register the slug. Same
-pattern as `shared.renderer.Renderer`.
+pattern as `vne.renderer.Renderer`.

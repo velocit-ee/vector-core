@@ -7,10 +7,10 @@ import stat
 
 import pytest
 
-from shared.pipeline import Pipeline
-from shared.renderer import Renderer
-from shared.renderers._state import RenderState, StateError
-from shared.schema import ProvisioningResult
+from vne.pipeline import Pipeline
+from vne.renderer import Renderer
+from vne.renderers._state import RenderState, StateError
+from vne.intent import ProvisioningResult
 
 
 # ── pipeline gating ──────────────────────────────────────────────────────────

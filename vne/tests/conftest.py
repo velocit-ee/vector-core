@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import pytest
 
-from shared.schema import (
+from vne.intent import (
     DNS,
     Firewall,
     FirewallRule,

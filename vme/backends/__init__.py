@@ -6,7 +6,7 @@ already operate **Canonical MAAS** — a heavier, datacentre-class metal
 provisioner — VME can hand off to MAAS instead and still produce the same
 handoff manifest the rest of the pipeline (VNE → VSE → VLE) expects.
 
-The two backends solve the same problem at different ends of the spectrum:
+The backends solve the same problem at different ends of the spectrum:
 
   - `builtin` — runs on a laptop or a Pi. No external services needed. The
     default. velocit.ee's pitch is built around this: lightweight,
@@ -16,17 +16,18 @@ The two backends solve the same problem at different ends of the spectrum:
     just wants VME's downstream engines (VNE/VSE/VLE) to plug into that
     workflow. velocit.ee does not ship MAAS; you point VME at yours.
 
-Both backends produce the same `vme-manifest.json` contract. Downstream
+Every backend produces the same `vme-manifest.json` contract. Downstream
 engines can't tell which produced it.
 
 Adding a new backend = subclass `Backend`, register the slug. No core
-changes. The pattern intentionally mirrors `shared.renderer.Renderer`.
+changes. The pattern intentionally mirrors `vne.renderer.Renderer`.
 """
 
 from __future__ import annotations
 
 from .base import Backend, BackendResult
 from .builtin import BuiltinBackend
+from .gateway import GatewayBackend
 from .maas import MAASBackend
 
 _REGISTRY: dict[str, type[Backend]] = {}
@@ -53,12 +54,14 @@ def available() -> list[str]:
 
 register("builtin", BuiltinBackend)
 register("maas", MAASBackend)
+register("gateway", GatewayBackend)
 
 
 __all__ = [
     "Backend",
     "BackendResult",
     "BuiltinBackend",
+    "GatewayBackend",
     "MAASBackend",
     "available",
     "lookup",

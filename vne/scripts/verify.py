@@ -50,7 +50,7 @@ class CheckResult:
 # ---------------------------------------------------------------------------
 # The verification gate authenticates to OPNsense with the API key/secret over
 # HTTPS, so it has to make the same trust decision as
-# shared/renderers/_opnsense_client.py, and make it the same way: verify by
+# vne/renderers/_opnsense_client.py, and make it the same way: verify by
 # default, skip verification only when the operator explicitly opts in with
 # OPNSENSE_INSECURE=1.
 #

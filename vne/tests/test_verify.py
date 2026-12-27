@@ -63,7 +63,7 @@ def test_tls_verify_honours_explicit_opt_in(monkeypatch):
 def test_tls_policy_matches_the_opnsense_client(monkeypatch):
     # The gate and the client both authenticate to the same appliance with the
     # same credentials. If their defaults diverge, one of them is wrong.
-    from shared.renderers import _opnsense_client
+    from vne.renderers import _opnsense_client
 
     monkeypatch.delenv("OPNSENSE_INSECURE", raising=False)
     client = _opnsense_client.OPNsenseClient("10.0.0.1", "key", "secret")

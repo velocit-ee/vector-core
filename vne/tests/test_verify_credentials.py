@@ -17,7 +17,7 @@ from pathlib import Path
 
 from typer.testing import CliRunner
 
-from shared.renderers.velocitee_native import VelociteeNativeRenderer
+from vne.renderers.velocitee_native import VelociteeNativeRenderer
 from vne import deploy as vne_deploy
 from vne.tests.test_deploy import vme_manifest_data
 
@@ -56,7 +56,7 @@ def test_native_renderer_publishes_both_halves_of_the_key_pair(intent, tmp_path,
     for step in [n for n in dir(r) if n.startswith("_step_")]:
         monkeypatch.setattr(r, step, lambda *a, **k: "stub", raising=True)
     monkeypatch.setattr(
-        "shared.renderers.velocitee_native.ProxmoxClient",
+        "vne.renderers.velocitee_native.ProxmoxClient",
         lambda **kw: type("P", (), {"first_node": lambda self: "pve"})(),
     )
     monkeypatch.setenv("PROXMOX_VE_ENDPOINT", "https://pve.example:8006")

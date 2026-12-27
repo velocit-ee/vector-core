@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""VME — Vector Metal Engine CLI."""
+"""VME — Velocitee Metal Engine CLI."""
 
 from __future__ import annotations
 
@@ -26,7 +26,7 @@ from .os_registry import OS_REGISTRY, cached_entries
 from shared.cli import make_app, fatal, warn, run_app
 from vme import backends as vme_backends
 
-app = make_app("vme", help="Vector Metal Engine — PXE-boot and unattended OS install.")
+app = make_app("vme", help="Velocitee Metal Engine — PXE-boot and unattended OS install.")
 images_app = typer.Typer(help="Manage cached OS images.", context_settings={"help_option_names": ["-h", "--help"]})
 app.add_typer(images_app, name="images")
 
@@ -900,7 +900,7 @@ def _prompt_next_engine(manifest_path: Path) -> None:
 
 
 def _run_external_backend(slug: str, cfg: dict, config_path: Path, *, verbose: bool) -> None:
-    """Drive a non-builtin backend (e.g. MAAS) to completion.
+    """Drive a non-builtin backend (e.g. MAAS or the Velocitee Gateway) to completion.
 
     External backends are responsible for the provisioning side — VME just
     asks them to deploy the target described in the config and writes the
@@ -989,7 +989,8 @@ def deploy(
 
     The default backend (`builtin`) runs the docker-compose seed stack on this
     machine. Set `backend: maas` in vme-config.yml to hand provisioning off
-    to an existing Canonical MAAS deployment instead.
+    to an existing Canonical MAAS deployment instead, or `backend: gateway`
+    to install from a Velocitee Gateway running on the site's router.
     """
     cfg = _load_config(config)
 

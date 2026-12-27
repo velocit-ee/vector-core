@@ -1,4 +1,4 @@
-# Contributing to Velocitee Vector
+# Contributing to Velocitee Core
 
 Thanks for your interest in contributing.
 
@@ -22,8 +22,8 @@ first to discuss before writing code.
 - Keep changes scoped to a single engine module per PR
 - Each engine must remain independently functional
 - If your change affects the handoff manifest schema, document it
-- All Python code must pass `ruff check` — run `ruff check vme/cli/ shared/` before submitting
-- Tests must pass: `cd vme && python -m pytest`
+- `ruff check .` must pass
+- `pytest` must pass, run from the repository root after `pip install -e '.[dev]'`
 
 ## Pre-commit hooks
 

@@ -12,7 +12,7 @@ import pytest
 
 hcl2 = pytest.importorskip("hcl2", reason="python-hcl2 not installed (pip install '.[dev]')")
 
-from shared.renderers.opentofu import OpenTofuRenderer
+from vne.renderers.opentofu import OpenTofuRenderer
 
 
 def _render(intent, tmp_path: Path) -> Path:

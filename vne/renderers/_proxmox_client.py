@@ -24,7 +24,7 @@ from urllib.parse import urlparse
 
 import requests
 
-from .._retry import TransientAPIError, transient_retry
+from shared._retry import TransientAPIError, transient_retry
 
 log = logging.getLogger("velocitee.proxmox")
 

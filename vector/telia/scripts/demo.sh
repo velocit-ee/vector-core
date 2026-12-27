@@ -1,1 +1,0 @@
-core/vector/telia/scripts/launch_demo_windows.sh

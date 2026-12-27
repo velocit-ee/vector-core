@@ -42,7 +42,7 @@ from typing import Any
 
 import requests
 
-from .._retry import TransientAPIError, transient_retry
+from shared._retry import TransientAPIError, transient_retry
 
 log = logging.getLogger("velocitee.opnsense")
 

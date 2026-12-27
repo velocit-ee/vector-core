@@ -14,8 +14,8 @@ from pathlib import Path
 
 import yaml
 
-from shared.renderers.ansible import AnsibleRenderer
-from shared.renderers.opentofu import OpenTofuRenderer
+from vne.renderers.ansible import AnsibleRenderer
+from vne.renderers.opentofu import OpenTofuRenderer
 
 
 def _infra_manifest(intent, tmp_path: Path) -> dict:

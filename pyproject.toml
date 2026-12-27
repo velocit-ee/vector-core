@@ -47,8 +47,6 @@ opentofu_ansible = ["ansible-core>=2.15,<2.18"]
 dev = ["pytest>=8.0", "pytest-cov>=5.0", "ruff>=0.4.0", "python-hcl2>=4.3"]
 
 [project.scripts]
-vector = "shared.vector_cli:main"
-velocitee = "shared.vector_cli:main"
 vme = "vme.cli.vme:main"
 vne = "vne.deploy:main"
 velocitee-discover = "shared.discovery.__main__:main"
@@ -57,13 +55,13 @@ velocitee-discover = "shared.discovery.__main__:main"
 # Flat layout: the packages live directly under core/.
 packages = [
     "shared",
-    "shared.renderers",
     "shared.discovery",
     "shared.discovery.adapters",
     "vme",
     "vme.cli",
     "vme.backends",
     "vne",
+    "vne.renderers",
     "vne.scripts",
 ]
 include-package-data = true
@@ -81,7 +79,7 @@ shared = ["schema.json", "*.json"]
 
 [tool.pytest.ini_options]
 # Run every engine's suite from the core root: `python -m pytest`
-testpaths = ["shared/tests", "vme/cli/tests", "vne/tests", "tools/tests", "vector/telia/tests", "vector/telia/target/prism/tests"]
+testpaths = ["shared/tests", "vme/cli/tests", "vne/tests", "tools/tests"]
 pythonpath = ["."]
 
 [tool.ruff]

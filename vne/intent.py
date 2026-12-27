@@ -61,7 +61,7 @@ class Volume(_StrictModel):
     """Persistent storage volume.
 
     VME doesn't manage volumes today; VSE will. This schema is here now so
-    backends written against `shared/schema.py` (especially future provider
+    backends written against `vne/intent.py` (especially future provider
     plugins like an OpenNebula or OpenStack renderer) can model storage as
     a first-class object instead of bolting it onto VMSpec.
     """

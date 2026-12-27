@@ -34,7 +34,7 @@ except ImportError:
     except ImportError:
         _crypt = None  # type: ignore[assignment]
 
-from shared.schema import VNEIntent
+from vne.intent import VNEIntent
 
 # Use SHA-512 ($6$) — supported by all modern OPNsense releases.
 _SALT_ALPHABET = "./0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"

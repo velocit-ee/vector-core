@@ -22,7 +22,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from .renderer import Renderer
-from .schema import ProvisioningResult
+from .intent import ProvisioningResult
 
 log = logging.getLogger("velocitee.pipeline")
 

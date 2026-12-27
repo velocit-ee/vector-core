@@ -2,12 +2,12 @@
 
 velocitee.yml is the user's single source of truth. This module parses the
 VNE-relevant sections into Pydantic models, validates them, then translates
-them into the provisioner-agnostic shared/schema.py models. The translation
+them into the provisioner-agnostic vne/intent.py models. The translation
 layer is one-way: edit velocitee.yml, re-run VNE — VNE does not write back.
 
 Two-stage modeling:
   1. VNEFileConfig   — mirrors the YAML literally (ergonomic for users)
-  2. shared.schema.VNEIntent — internal renderable form (what renderers consume)
+  2. vne.intent.VNEIntent — internal renderable form (what renderers consume)
 
 Stage 1 is what we expose for "did the user write valid config" errors.
 Stage 2 is what we hand to the orchestrator.
@@ -21,8 +21,8 @@ from typing import Literal
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 
-from shared import schema as core
-from shared import renderer_registry
+from vne import intent as core
+from vne import renderer_registry
 
 
 # ---------------------------------------------------------------------------

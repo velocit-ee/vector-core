@@ -37,7 +37,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Literal
 
-from .schema import ProvisioningResult, VNEIntent
+from .intent import ProvisioningResult, VNEIntent
 
 Phase = Literal["infra", "config", "both"]
 ConfigType = Literal["string", "password", "url", "bool", "int"]

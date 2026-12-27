@@ -27,7 +27,7 @@ from typing import Any
 
 from ..renderer import ConfigKey, Renderer
 from ..renderer_registry import register
-from ..schema import ProvisioningResult
+from ..intent import ProvisioningResult
 from ._opnsense_client import OPNsenseAPIError, OPNsenseClient
 from ._proxmox_client import ProxmoxAPIError, ProxmoxClient
 from ._state import RenderState, StateError

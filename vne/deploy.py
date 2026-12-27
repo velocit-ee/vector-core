@@ -35,10 +35,10 @@ import typer
 # We are vne.deploy — we depend on the shared library and the local vne package.
 from shared import logging as vlogging
 from shared import manifest as mf
-from shared import renderer_registry
+from vne import renderer_registry
 from shared.cli import fatal, run_app, warn
-from shared.pipeline import Pipeline
-from shared.schema import VNEIntent
+from vne.pipeline import Pipeline
+from vne.intent import VNEIntent
 
 from vne import config as vne_config
 from vne import join as vne_join
@@ -78,7 +78,7 @@ def _required_env_for(provisioner: str) -> list[str]:
 
 app = typer.Typer(
     name="vne",
-    help="VNE — Vector Network Engine.",
+    help="VNE — Velocitee Network Engine.",
     add_completion=False,
     context_settings={"help_option_names": ["-h", "--help"]},
     no_args_is_help=True,
@@ -294,8 +294,7 @@ def deploy(
     typer.echo(f"      wrote {out_path}")
 
     typer.echo()
-    typer.echo("VNE complete. Hand off to VSE with:")
-    typer.echo(f"  vse deploy --manifest {out_path}")
+    typer.echo(f"VNE complete. Manifest: {out_path}")
 
 
 # ---------------------------------------------------------------------------

@@ -7,51 +7,52 @@
   "engines": [
     {
       "slug": "vme",
-      "name": "Vector Metal Engine",
+      "name": "Velocitee Metal Engine",
       "phase": 1,
       "status": "Alpha",
       "version": "0.6.0",
       "verb": "provision",
-      "short": "Bare-metal provisioning — PXE boot + unattended OS install (Proxmox VE, Ubuntu Server). Two backends: `builtin` seed stack or `maas` (optional).",
-      "long": "Turns bare, unconfigured hardware into a provisioned machine running Proxmox VE or Ubuntu Server. The default `builtin` backend runs a containerised seed stack (dnsmasq + nginx + iPXE + cloud-init) on a laptop or a Pi — no external services required. The optional `maas` backend hands provisioning off to an existing Canonical MAAS deployment for operators who already run one.",
+      "short": "Installs Proxmox VE or Ubuntu Server over the network, unattended. Backends: `builtin` seed stack, `maas`, or `gateway` (a Velocitee Gateway on the site's router).",
+      "long": "Turns bare, unconfigured hardware into a provisioned machine running Proxmox VE or Ubuntu Server. The default `builtin` backend runs a containerised seed stack (dnsmasq + nginx + iPXE + cloud-init) on a laptop or a Pi — no external services required. The optional `maas` backend hands provisioning off to an existing Canonical MAAS deployment for operators who already run one. The `gateway` backend drives a Velocitee Gateway running on the site's OpenWrt router, so a machine is discovered, held in quarantine, approved by an operator and installed with no seed machine.",
       "backends": [
-        { "slug": "builtin", "status": "Default",  "summary": "Containerised seed stack on the local machine. dnsmasq + nginx + iPXE + cloud-init. No external services." },
-        { "slug": "maas",    "status": "Optional", "summary": "Hands provisioning off to an existing Canonical MAAS region+rack via the REST API." }
+        { "slug": "builtin", "status": "Default", "summary": "Containerised seed stack on the local machine. dnsmasq + nginx + iPXE + cloud-init. No external services." },
+        { "slug": "maas", "status": "Optional", "summary": "Hands provisioning off to an existing Canonical MAAS region+rack via the REST API." },
+        { "slug": "gateway", "status": "Optional", "summary": "Drives a Velocitee Gateway on the site's OpenWrt router: discover, quarantine, claim, network-boot, install. Stage zero only; the router deploys no services." }
       ]
     },
     {
       "slug": "vne",
-      "name": "Vector Network Engine",
+      "name": "Velocitee Network Engine",
       "phase": 2,
       "status": "Alpha",
       "version": "0.6.0",
       "verb": "network",
-      "short": "Network configuration — OPNsense VM, VLANs, DHCP, DNS, firewall. Two working backends via the renderer registry. Discovery + Path B (`vne join`) for existing networks.",
+      "short": "Builds an OPNsense VM on Proxmox with VLANs, DHCP, DNS and a firewall, then checks it works. `vne join` maps an existing network, read-only.",
       "long": "Two paths from one CLI. `vne deploy` provisions OPNsense as a VM on Proxmox VE, then configures VLANs, DHCP, DNS, and a baseline firewall, with an automated verification gate before declaring success. `vne join` discovers the network you're already on, identifies the gateway, picks a router adapter (OPNsense, unmanaged catch-all, or pluggable), and writes a join-mode manifest VSE/VLE can consume — read-only end-to-end. Two backends are implemented; the renderer registry reserves names for others (Pulumi, Salt, Chef, Puppet, CloudFormation, Bicep, Nix, Helm, Packer, ansible-only), which are registered so config validation accepts them but refuse to run.",
       "backends": [
-        { "slug": "velocitee-native", "status": "Default",     "summary": "Pure Python — talks Proxmox + OPNsense REST directly. Owns its own state file." },
+        { "slug": "velocitee-native", "status": "Default", "summary": "Pure Python — talks Proxmox + OPNsense REST directly. Owns its own state file." },
         { "slug": "opentofu+ansible", "status": "Implemented", "summary": "OpenTofu does VM creation, Ansible does network config. Hard phase gate between the two." }
       ]
     },
     {
       "slug": "vse",
-      "name": "Vector Services Engine",
+      "name": "Velocitee Services Engine",
       "phase": 3,
       "status": "Planned",
       "version": "0.0.0",
       "verb": "services",
-      "short": "Services — containerised stack deployment, idempotent configuration, and sovereign AI cleanrooms (Velocitee Prism)",
-      "long": "Deploys containerised services onto the verified network using idempotent Ansible roles, driven by a config bundle. Designed to be re-run safely at any time — services converge on the declared state rather than being imperatively installed once."
+      "short": "Services: deploys the software a site needs onto the installed machines. Not implemented.",
+      "long": "Will deploy containerised services onto the network VNE set up, driven by `velocitee.yml`, and converge on the declared state when re-run. Not implemented."
     },
     {
       "slug": "vle",
-      "name": "Vector Lifecycle Engine",
+      "name": "Velocitee Lifecycle Engine",
       "phase": 4,
       "status": "Planned",
       "version": "0.0.0",
       "verb": "lifecycle",
-      "short": "Lifecycle — monitoring, drift detection, tamper-evident SHA-256 audit ledger, and single-command repair",
-      "long": "Monitoring, auto-documentation generated from the chain of handoff manifests, configuration drift detection against the declared state, and single-command repair."
+      "short": "Lifecycle: updates, backups, drift detection and repair. Not implemented.",
+      "long": "Will keep a deployment in shape: drift detection against the declared state, documentation generated from the handoff manifests, updates and repair. Not implemented."
     }
   ]
 }

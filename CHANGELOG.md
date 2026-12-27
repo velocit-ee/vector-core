@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to Velocitee Vector are documented here.
+All notable changes to Velocitee Core are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
@@ -8,9 +8,17 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
-### Planned
-- **VSE (Vector Services Engine) Standalone Package:** Standalone orchestration for containerized service stacks and sovereign AI cleanrooms.
-- **VLE (Vector Lifecycle Engine) Daemon:** Continuous telemetry streaming, automated drift repair, and remote syslog collector.
+### Added
+- **VME `gateway` backend.** `backend: gateway` installs a machine from a Vector Gateway on the site's OpenWrt router: discover, quarantine, operator claim, network boot, install. No seed machine needed. The router only does this first step; VNE, VSE and VLE continue from the installed machine. See `vme/backends/gateway.py`.
+
+### Changed
+- **"Vector" is retired as a name.** The engines are the Velocitee Metal, Network, Services and Lifecycle Engines (still VME, VNE, VSE, VLE), and the router backend is Velocitee Gateway.
+- **VNE owns its code.** The renderer framework, the renderers, and the Proxmox and OPNsense clients moved from `shared/` to `vne/`; the `velocitee.yml` models moved from `shared/schema.py` to `vne/intent.py`. `shared/` keeps the manifest schema, CLI helpers, logging, retries and discovery.
+- `vne deploy` and `vne join` no longer suggest a `vse deploy` command that doesn't exist.
+
+### Removed
+- **The `vector` and `velocitee` commands.** Use `vme` and `vne`. The placeholder `services` and `lifecycle` subcommands went with them.
+- **The Telia hackathon prototype** (`vector/telia`, including Prism). It is kept at the git tag `archive/telia-prototype`.
 
 ### Engines
 <!-- ENGINE-STATUS:BEGIN region=engine-table-unreleased -->
@@ -27,33 +35,28 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ## [0.6.0] — 2026-10-22
 
 ### Added
-- **Unified Modular `vector` CLI:** Installed as `vector` (aliased as `velocitee`) via `shared.vector_cli`. Provides universal status overview, topology discovery, and independent modular engine invocation.
-- **Independent Engine Execution:** Operators can enter at any stage of infrastructure maturity (`vector metal`, `vector network`, `vector services`, `vector lifecycle`, `vector discover`, or `vector run <module>`) without being forced through the bare-metal VME flow.
-- **Engine Nomenclature Standard:** Formally updated all engine names so the "V" represents **Vector**:
-  - **VME:** Vector Metal Engine
-  - **VNE:** Vector Network Engine
-  - **VSE:** Vector Services Engine
-  - **VLE:** Vector Lifecycle Engine
-- **Test Suite Expansion:** Added unit test coverage for the modular CLI (`shared/tests/test_vector_cli.py`), bringing total passing test suite to **397 tests**.
-- **Physical Hardware Gate:** 10/10 end-to-end acceptance tests verified on live edge appliances (`./harness/run.sh full-cycle`).
+- **`vector` command** (also `velocitee`). `vector metal` runs VME, `vector network` runs VNE, plus `vector status`, `vector discover` and `vector run <engine>`.
+- **Placeholder `vector services` and `vector lifecycle` commands.** `services deploy` and `lifecycle drift` print fixed text and change nothing; `lifecycle audit` and `lifecycle telemetry` read a Vector Gateway's API. They will be replaced when VSE and VLE exist.
+- Tests for the `vector` command (`shared/tests/test_vector_cli.py`).
+
+### Changed
+- Engine names now start with Vector: Vector Metal Engine (VME), Vector Network Engine (VNE), Vector Services Engine (VSE), Vector Lifecycle Engine (VLE).
 
 ---
 
 ## [0.5.0] — 2026-10-15
 
 ### Added
-- **Velocitee Prism v2.0 ("Bilberry"):** Decomposed sovereign AI appliance into a modular Python package (`vector/telia/target/prism`) running as a systemd service.
-- **Multilingual European PII Scrubbing:** High-precision entity detection across English, Estonian, Finnish, and Swedish (Luhn Mod-10 credit card, ISO 7064 IBAN, Estonian isikukood, Finnish HETU, Swedish personnummer, and currency amounts).
-- **Enterprise Company Profiles:** Runtime CRUD support for configurable compliance profiles (`default`, `telia-nordic-core`, `eu-finserv-strict`, `hermes-hybrid-agent`).
-- **Nous Hermes Agent Integration:** OpenAI-compatible proxy (`/v1/chat/completions`) with automatic prompt redaction/re-hydration, and native Model Context Protocol (MCP) HTTP JSON-RPC 2.0 tool server (`/api/v1/mcp`).
-- **Cryptographic Receipts:** HMAC-SHA256 audit receipts proving client data was scrubbed before external LLM transmission.
-- **Vector Gateway Separation:** Cleanly severed legacy Python router code, designating `vector-gateway` as a pure native Rust daemon (**v1.0.0 "Alder"**).
+- **Prism prototype** in `vector/telia/target/prism`, built for a hackathon challenge. A systemd service that removes personal data (names, card numbers, IBANs, Estonian, Finnish and Swedish ID numbers, amounts) from text before it is sent to a language model, with an OpenAI-style `/v1/chat/completions` proxy, an MCP endpoint and signed receipts. Not part of the engine pipeline.
+
+### Changed
+- The Python router code moved out. The router side is now Vector Gateway, a separate Rust program.
 
 ---
 
 ## [0.4.0] — 2026-08-31
 
-### Fixed — Phase 1 Correctness & Security Pass
+### Fixed
 - **Proxmox Password Security:** Proxmox targets no longer ship a default `changeme` root password; answer files require `target.password_hash` with preflight verification.
 - **Secure Image Downloads:** ISO checksums are always verified over HTTPS before caching; unverified images abort immediately.
 - **State File Permissions:** Renderer state files containing OPNsense API credentials are restricted to `0600` permissions.
@@ -63,7 +66,7 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - **Canonical MAAS Backend for VME:** Support for delegating bare-metal provisioning to existing Canonical MAAS controllers (`backend: maas`).
 - **Nmap Service Enrichment:** Subprocess nmap probe (`shared/discovery/nmap_probe.py`) for OS fingerprinting and service detection.
 - **Resilience & Retries:** `shared._retry` module using tenacity for exponential backoff on transient 5xx API errors across Proxmox, OPNsense, and MAAS.
-- **Engine Status SSOT:** Introduced `engines.json` as the single source of truth with automated Markdown region rendering (`tools/render_engine_status.py`).
+- **Engine status from one file:** `engines.json` drives every engine status table, rendered by `tools/render_engine_status.py`.
 
 ---
 
@@ -72,7 +75,7 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Added
 - **VNE Path B (`vne join`):** Non-invasive network topology discovery and router identification for existing infrastructure.
 - **Router Adapters:** Pluggable router adapters for OPNsense and unmanaged gateways.
-- **Vendor-Agnostic Scan Toolkit:** `velocitee-discover` CLI for local subnet ARP/mDNS/SSDP and TCP connect scanning.
+- **`velocitee-discover`:** a command for local subnet ARP/mDNS/SSDP and TCP connect scanning.
 
 ### Changed
 - **Relicense to Apache 2.0:** All engines relicensed from AGPL v3 to the permissive [Apache License, Version 2.0](LICENSE).

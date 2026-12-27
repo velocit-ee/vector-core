@@ -1,6 +1,5 @@
-# VME — Vector Metal Engine
+# VME — Velocitee Metal Engine
 
-[![CI](https://github.com/velocit-ee/core/actions/workflows/ci.yml/badge.svg)](https://github.com/velocit-ee/core/actions/workflows/ci.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](../LICENSE)
 
 <!-- ENGINE-STATUS:BEGIN region=engine-pill-vme -->
@@ -8,9 +7,10 @@
 <!-- ENGINE-STATUS:END region=engine-pill-vme -->
 
 Turns bare, unconfigured hardware into a provisioned machine running
-Proxmox VE or Ubuntu Server. Two backends ship: the default `builtin`
+Proxmox VE or Ubuntu Server. Three backends ship: the default `builtin`
 seed stack runs on a laptop or a Pi; the optional `maas` backend hands
-provisioning off to an existing Canonical MAAS deployment.
+provisioning off to an existing Canonical MAAS deployment; the `gateway`
+backend installs from a Velocitee Gateway running on the site's router.
 
 ---
 
@@ -19,7 +19,7 @@ provisioning off to an existing Canonical MAAS deployment.
 1. Runs a seed stack (dnsmasq + nginx + iPXE) on a laptop or Raspberry Pi connected to the provisioning network
 2. PXE boots target machines — no USB drives, no manual OS install
 3. Drives a fully unattended install of Proxmox VE or Ubuntu Server
-4. Writes a structured **handoff manifest** on success for downstream engines (VNE, VSE)
+4. Writes a **handoff manifest** on success, which VNE reads
 
 VME is stateless by design. Re-running it against already-provisioned hardware is safe.
 
@@ -28,7 +28,7 @@ VME is stateless by design. Re-running it against already-provisioned hardware i
 ## Quick start
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/velocit-ee/core/main/vme/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/velocit-ee/vector-core/main/vme/install.sh | bash
 cd ~/vme/vme
 vme setup       # guided config wizard — detects interfaces, writes vme-config.yml
 vme preflight   # verify Docker, interface, DHCP, disk space
@@ -95,7 +95,7 @@ VNE (phase 2) reads this manifest to continue the pipeline without re-asking for
 - Ubuntu 22.04+ or Debian 12+
 - Docker Engine
 - One NIC connected to the provisioning switch
-- ~10 GB free disk for OS image cache
+- About 15 GB free disk for the OS image cache
 
 **Target hardware**
 - x86\_64
@@ -122,7 +122,7 @@ What "alpha" means here, concretely:
   and the interactive `vme setup` wizard. Together that is the majority of the
   engine, and it currently has no automated coverage. It has been driven by hand
   against real hardware, which is not the same thing.
-- **Interfaces may change.** This is `0.1.0`. Config keys, manifest fields and
+- **Interfaces may change.** Core is pre-1.0. Config keys, manifest fields and
   CLI flags can move in a minor release.
 
 VME reboots machines and repartitions disks. Point it at hardware you can afford
@@ -134,4 +134,4 @@ to reinstall.
 
 Apache License, Version 2.0 — see [LICENSE](../LICENSE).
 
-Part of the velocit.ee open-core engine stack. See [velocit-ee](https://github.com/velocit-ee) for the full architecture.
+Part of [Velocitee Core](../README.md).
